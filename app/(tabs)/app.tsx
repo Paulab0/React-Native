@@ -7,7 +7,7 @@ export default function App() {
       <ScrollView contentContainerStyle={styles.scroll}>
         {/* Header */}
         <View style={styles.header}>
-          <Text style={styles.headerTitle}>Mi Perfil</Text>
+          <Text style={styles.headerTitle}>Mi App Personal</Text>
         </View>
 
         {/* Avatar (foto real) */}
@@ -32,18 +32,18 @@ export default function App() {
           </View>
 
           <View style={[styles.row, styles.mb4]}>
-            <Text style={styles.icon}>📱</Text>
-            <View style={styles.flex1}>
-              <Text style={styles.label}>Teléfono</Text>
-              <Text style={styles.value}>+57 320 979 17 95</Text>
-            </View>
-          </View>
-
-          <View style={styles.row}>
             <Text style={styles.icon}>📍</Text>
             <View style={styles.flex1}>
               <Text style={styles.label}>Ubicación</Text>
               <Text style={styles.value}>Bogotá, Colombia</Text>
+            </View>
+          </View>
+
+          <View style={styles.row}>
+            <Text style={styles.icon}>🔗</Text>
+            <View style={styles.flex1}>
+              <Text style={styles.label}>GitHub</Text>
+              <Text style={styles.value}>Paulab0</Text>
             </View>
           </View>
         </View>
@@ -52,9 +52,51 @@ export default function App() {
         <View style={styles.aboutCard}>
           <Text style={styles.aboutTitle}>Sobre Mí</Text>
           <Text style={styles.aboutText}>
-            Soy un desarrollador apasionado por crear aplicaciones móviles. Me encanta aprender nuevas
-            tecnologías y compartir conocimiento.
+            Soy una desarrolladora junior apasionada por la tecnología, curiosa por naturaleza y con una mente enfocada en aprender, crear y mejorar cada día. Me gusta transformar ideas en código funcional, explorar nuevas herramientas y crecer en equipo mientras desarrollo soluciones útiles y creativas.
           </Text>
+        </View>
+
+        {/* Separador */}
+        <View style={styles.separator} />
+
+        {/* Mis Habilidades */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>💻 Mis Habilidades</Text>
+          <View style={styles.skillsContainer}>
+            <View style={styles.skillCard}>
+              <Text style={styles.skillEmoji}>⚛️</Text>
+              <Text style={styles.skillText}>React + vite</Text>
+            </View>
+            <View style={styles.skillCard}>
+              <Text style={styles.skillEmoji}>🌀</Text>
+              <Text style={styles.skillText}>JavaScript</Text>
+            </View>
+            <View style={styles.skillCard}>
+              <Text style={styles.skillEmoji}>🎨</Text>
+              <Text style={styles.skillText}>TailwindCSS</Text>
+            </View>
+            <View style={styles.skillCard}>
+              <Text style={styles.skillEmoji}>📱</Text>
+              <Text style={styles.skillText}>Python</Text>
+            </View>
+          </View>
+        </View>
+
+        {/* Separador */}
+        <View style={styles.separator} />
+
+        {/* Mis Proyectos */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>🚀 Mis Proyectos</Text>
+
+          {/* Proyecto 1 */}
+          <View style={styles.projectCard}>
+            <Text style={styles.projectTitle}>🌸 Proyecto 1</Text>
+            <Text style={styles.projectDescription}>
+              MediNet: Plataforma web para médicos generales y especialistas en Bogotá que facilite la gestión de agendas, control de citas, recordatorios inteligentes y almacenamiento de historial médico.
+            </Text>
+            <Text style={styles.projectTags}>[]</Text>
+          </View>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -65,11 +107,11 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#ffffff' },
   scroll: { paddingBottom: 20, backgroundColor: '#ffffff' },
   header: {
-    backgroundColor: '#2563eb',
+    backgroundColor: '#6b0426ff',
     height: 160,
     alignItems: 'center',
     justifyContent: 'flex-end',
-    paddingBottom: 40,
+    paddingBottom: 80,
   },
   headerTitle: { color: '#ffffff', fontSize: 20, fontWeight: '700' },
   avatarContainer: { alignItems: 'center', marginTop: -64 },
@@ -99,7 +141,6 @@ const styles = StyleSheet.create({
   aboutCard: {
     marginHorizontal: 20,
     marginTop: 24,
-    marginBottom: 40,
     backgroundColor: '#ffffff',
     borderRadius: 12,
     padding: 16,
@@ -108,4 +149,43 @@ const styles = StyleSheet.create({
   },
   aboutTitle: { fontSize: 18, fontWeight: '700', color: '#111827', marginBottom: 8 },
   aboutText: { fontSize: 14, color: '#4b5563', lineHeight: 22 },
+  separator: {
+    height: 1,
+    backgroundColor: '#e5e7eb',
+    marginVertical: 24,
+    marginHorizontal: 40,
+  },
+  section: { marginHorizontal: 20 },
+  sectionTitle: { fontSize: 18, fontWeight: '700', color: '#111827', marginBottom: 12 },
+  skillsContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 12,
+    justifyContent: 'center',
+  },
+  skillCard: {
+    backgroundColor: '#f9fafb',
+    borderRadius: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
+  },
+  skillEmoji: { fontSize: 22 },
+  skillText: { marginTop: 4, fontSize: 14, fontWeight: '600', color: '#374151' },
+  projectCard: {
+    backgroundColor: '#ffffff',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#e5e7eb',
+    padding: 16,
+    marginBottom: 16,
+  },
+  projectTitle: { fontSize: 16, fontWeight: '700', color: '#111827', marginBottom: 4 },
+  projectDescription: { fontSize: 14, color: '#4b5563', marginBottom: 8 },
+  projectTags: { fontSize: 12, color: '#6b7280', fontStyle: 'italic' },
 });
